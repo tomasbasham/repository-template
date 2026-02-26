@@ -1,0 +1,19 @@
+---
+name: test
+on:
+  pull_request_target:
+  push:
+    branches:
+    # Run on merge queue branches for branch protection compatibility.
+    - gh-readonly-queue/**
+    - master
+permissions:
+  contents: read
+jobs:
+  test:
+    uses: tomasbasham/shared-workflows/.github/workflows/test-bazel.yaml@v1
+    with:
+      bazel_config: remote
+    secrets:
+      # BuildBuddy API key for remote caching
+      BUILDBUDDY_API_KEY: ${{ secrets.BUILDBUDDY_API_KEY }}

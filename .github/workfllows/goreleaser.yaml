@@ -1,0 +1,18 @@
+---
+name: publish
+on:
+  pull_request_target:
+  push:
+    branches:
+    # Run on merge queue branches for branch protection compatibility.
+    - gh-readonly-queue/**
+    - master
+permissions:
+  contents: write
+  packages: write # Required to publish images to GHR
+jobs:
+  test:
+    uses: tomasbasham/shared-workflows/.github/workflows/goreleaser.yaml@v1
+    secrets:
+      GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
+      GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
